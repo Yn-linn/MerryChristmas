@@ -1,1 +1,27 @@
 # MerryChristmas
+
+五人共同開發的多機監測專題。
+
+## 目錄結構
+
+* `monitor/`：基礎監測、多機監控
+* `server/`：資料整合、後端
+* `web/`：網頁介面
+* `dashboard/`：視覺化儀表板
+* `data/`：監測資料、CSV
+* `logs/`：Log 紀錄
+* `docs/`：操作說明、測試紀錄
+
+## 資料交換格式（CSV）
+
+目前統一使用以下欄位（實際欄位依老師要求最終確認）：
+
+```csv
+timestamp,host,status,disk,mem,load100,process
+```
+
+## 協作流程
+
+1. 開始修改前先執行 `git pull` 更新最新版本。
+2. 盡量在自己負責的資料夾內開發，避免直接改動他人正在編輯的檔案。
+3. 完成階段性修改後，使用 `git add`、`git commit`、`git push` 上傳更新。
