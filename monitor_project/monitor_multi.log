@@ -1,0 +1,3 @@
+2026-12-07 20:10:00 host=mint@192.168.0.101 status=OK disk=28% mem=80%
+2026-12-07 20:12:41 host=mint@192.168.0.101 status=WARNING disk=28% mem=81%
+2026-12-07 20:20:01 host=mint@192.168.0.101 status=UNREACHABLE
