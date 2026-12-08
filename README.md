@@ -29,7 +29,7 @@ timestamp,host,status,disk,mem,load100,process
 
 ## 操作指南
 
-1. [VirtualBox] 下載 monitor.sh , monitor_multi.sh
+1. [VirtualBox] 下載 `monitor.sh` , `monitor_multi.sh`
 2. 建立好 Tailscale 帳號後,開這個連結加入群組,等debby核准:
    
    https://login.tailscale.com/uinv/icFLKwa4TN11Vky7bQNbM11
