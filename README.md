@@ -29,14 +29,15 @@ timestamp,host,status,disk,mem,load100,process
 
 ## 操作指南
 
-1. [VirtualBox] 下載 `monitor.sh` , `monitor_multi.sh`
-2. 建立好 Tailscale 帳號後,開這個連結加入群組,等debby核准:
+1. [VirtualBox] 到 Github 的 MerryChristmas 下面的資料夾 monitor 裡面下載 `monitor.sh` , `monitor_multi.sh` , `hosts.txt`
+2. 在自己的家目錄新增一個資料夾命名為 monitor_project 並將上面三個檔案放進去
+3. 建立好 Tailscale 帳號後,開這個連結加入群組,等debby核准:
    
    https://login.tailscale.com/uinv/icFLKwa4TN11Vky7bQNbM11
-3. 然後在 Terminal 打:
+4. 然後在 Terminal 打:
    
    `sudo tailscale login`
-4. 接下來連接
+5. 接下來連接
 
    `ssh node067@100.99.80.35`
    
