@@ -35,8 +35,10 @@ timestamp,host,status,disk,mem,load100,process
 3. 然後在 Terminal 打:
    sudo tailscale login
 4. 接下來連接
-   `ssh node067@100.99.80.35
-   `(yes)
+   `ssh node067@100.99.80.35`\
+   
+   (yes)\
+   
    `(password: ) 58271639
    `開啟多機監測工具:
    `bash monitor_project/monitor_multi.sh
