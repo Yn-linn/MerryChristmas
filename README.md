@@ -36,6 +36,7 @@ timestamp,host,status,disk,mem,load100,process
 3. 然後在 Terminal 打:
    `sudo tailscale login`
 4. 接下來連接
+
    `ssh node067@100.99.80.35`
    
    (yes)
