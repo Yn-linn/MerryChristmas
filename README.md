@@ -32,11 +32,11 @@ timestamp,host,status,disk,mem,load100,process
 1. [VirtualBox] 下載 monitor.sh , monitor_multi.sh
 2. 建立好 Tailscale 帳號後,開這個連結加入群組,等debby核准:
    https://login.tailscale.com/uinv/icFLKwa4TN11Vky7bQNbM11
-   [VirtualBox] 然後在 Terminal 打:
+3. 然後在 Terminal 打:
    sudo tailscale login
 4. 接下來連接
-   ssh node067@100.99.80.35\n
-   (yes)\n
-   (password: ) 58271639\n
-   開啟多機監測工具:
-   bash monitor_project/monitor_multi.sh
+   `ssh node067@100.99.80.35
+   `(yes)
+   `(password: ) 58271639
+   `開啟多機監測工具:
+   `bash monitor_project/monitor_multi.sh
