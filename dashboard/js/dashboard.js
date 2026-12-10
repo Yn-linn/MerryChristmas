@@ -380,6 +380,7 @@ updateSystemStatus();
 // =========================
 
 // 每 3 秒更新一次圖表
+
 setInterval(function () {
 
     // 產生 0 到 100 的隨機數字
@@ -387,75 +388,93 @@ setInterval(function () {
         return Math.floor(Math.random() * 101);
     }
 
+    // 建立監控資料
+    const monitoringData = {
+        timestamp: new Date().toLocaleString(),
+
+        computers: [
+            {
+                name: '電腦 A',
+                disk: randomValue(),
+                memory: randomValue(),
+                cpu: randomValue()
+            },
+            {
+                name: '電腦 B',
+                disk: randomValue(),
+                memory: randomValue(),
+                cpu: randomValue()
+            },
+            {
+                name: '電腦 C',
+                disk: randomValue(),
+                memory: randomValue(),
+                cpu: randomValue()
+            }
+        ]
+    };
+
+    // 執行資料驗證
+    const validation = validateMonitoringData(monitoringData);
+
+    // 驗證失敗就停止更新
+    if (!validation.valid) {
+        console.error(validation.message);
+        return;
+    }
+
+    // 驗證成功，取得各項監控數值
+    const computers = monitoringData.computers;
+
+    const diskValues = computers.map(item => item.disk);
+    const memoryValues = computers.map(item => item.memory);
+    const cpuValues = computers.map(item => item.cpu);
+
     // 更新磁碟使用率
-    diskChart.data.datasets[0].data = [
-        randomValue(),
-        randomValue(),
-        randomValue()
-    ];
-    // 根據使用率改變磁碟圖表顏色
-diskChart.data.datasets[0].backgroundColor =
-    diskChart.data.datasets[0].data.map(value =>
-        value >= 80 ? '#e74c3c' : '#36A2EB'
-    );
+    diskChart.data.datasets[0].data = diskValues;
+
+    diskChart.data.datasets[0].backgroundColor =
+        diskValues.map(value =>
+            value >= 80 ? '#e74c3c' : '#36A2EB'
+        );
 
     // 更新記憶體使用率
-    memoryChart.data.datasets[0].data = [
-        randomValue(),
-        randomValue(),
-        randomValue()
-    ];
-    // 根據使用率改變記憶體圖表顏色
-memoryChart.data.datasets[0].backgroundColor =
-    memoryChart.data.datasets[0].data.map(value =>
-        value >= 80 ? '#e74c3c' : '#9966FF'
-    );
+    memoryChart.data.datasets[0].data = memoryValues;
+
+    memoryChart.data.datasets[0].backgroundColor =
+        memoryValues.map(value =>
+            value >= 80 ? '#e74c3c' : '#9966FF'
+        );
 
     // 更新 CPU 使用率
-    cpuChart.data.datasets[0].data = [
-        randomValue(),
-        randomValue(),
-        randomValue()
-    ];
-    // 根據使用率改變 CPU 圖表顏色
-cpuChart.data.datasets[0].backgroundColor =
-    cpuChart.data.datasets[0].data.map(value =>
-        value >= 80 ? '#e74c3c' : '#36A2EB'
-    );
+    cpuChart.data.datasets[0].data = cpuValues;
+
+    cpuChart.data.datasets[0].backgroundColor =
+        cpuValues.map(value =>
+            value >= 80 ? '#e74c3c' : '#36A2EB'
+        );
 
     // 更新比較圖表
-    compareChart.data.datasets[0].data =
-        [...diskChart.data.datasets[0].data];
+    compareChart.data.datasets[0].data = [...diskValues];
+    compareChart.data.datasets[1].data = [...memoryValues];
+    compareChart.data.datasets[2].data = [...cpuValues];
 
-    compareChart.data.datasets[1].data =
-        [...memoryChart.data.datasets[0].data];
+    // 比較圖表顏色
+    compareChart.data.datasets.forEach((dataset, datasetIndex) => {
 
-    compareChart.data.datasets[2].data =
-        [...cpuChart.data.datasets[0].data];
+        const colors = ['#36A2EB', '#9966FF', '#FF6384'];
 
-    // 比較圖表：依照使用率改變顏色
-compareChart.data.datasets.forEach((dataset, datasetIndex) => {
-
-    const colors = ['#36A2EB', '#9966FF', '#FF6384'];
-
-    dataset.backgroundColor = dataset.data.map(value => {
-
-        if (value >= 80) {
-            return 'red';
-        } else {
-            return colors[datasetIndex];
-        }
+        dataset.backgroundColor = dataset.data.map(value => {
+            return value >= 80 ? 'red' : colors[datasetIndex];
+        });
 
     });
-
-});
 
     // 重新繪製圖表
     diskChart.update();
     memoryChart.update();
     cpuChart.update();
     compareChart.update();
-    
 
     // 更新系統狀態
     updateSystemStatus();
@@ -464,6 +483,7 @@ compareChart.data.datasets.forEach((dataset, datasetIndex) => {
     updateSystemTime();
 
 }, 3000);
+
 // =========================
 // 7. 清除異常紀錄
 // =========================

@@ -1,0 +1,23 @@
+{
+    "timestamp": "2026-12-10 10:00:00",
+    "computers": [
+        {
+            "name": "電腦 A",
+            "cpu": 65,
+            "memory": 72,
+            "disk": 85
+        },
+        {
+            "name": "電腦 B",
+            "cpu": 40,
+            "memory": 55,
+            "disk": 60
+        },
+        {
+            "name": "電腦 C",
+            "cpu": 30,
+            "memory": 45,
+            "disk": 50
+        }
+    ]
+}

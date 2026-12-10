@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>JSON 資料驗證測試</title>
+</head>
+<body>
+
+    <h1>監控資料讀取與驗證測試</h1>
+
+    <button onclick="loadData()">讀取並驗證資料</button>
+
+    <pre id="result">尚未讀取資料</pre>
+
+    <script src="js/data_validator.js"></script>
+
+    <script>
+        function loadData() {
+
+            fetch('test_data.json')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('找不到 JSON 檔案');
+                    }
+
+                    return response.json();
+                })
+                .then(data => {
+
+                    // 執行資料驗證
+                    const result = validateMonitoringData(data);
+
+                    // 驗證失敗就停止
+                    if (!result.valid) {
+                        throw new Error(result.message);
+                    }
+
+                    // 驗證成功
+                    document.getElementById('result').textContent =
+                        result.message + '\n\n' +
+                        JSON.stringify(data, null, 4);
+                        console.log('資料已顯示');
+
+                    alert('資料讀取及驗證成功！');
+
+                })
+                .catch(error => {
+
+                    document.getElementById('result').textContent =
+                        '讀取或驗證失敗：' + error.message;
+
+                });
+        }
+    </script>
+
+</body>
+</html>
