@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>電腦監控儀表板</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <h1>電腦監控儀表板</h1>
+    <p class="threshold-note">
+    判斷標準：使用率達 80%（含）以上視為異常
+</p>
+<p class="threshold-note">
+    目前為模擬資料，每 3 秒自動更新一次
+</p>
+    <div class="status-container">
+
+    <p>系統狀態：<span id="systemStatus">正常</span></p>
+
+    <p>最後更新時間：
+        <span id="updateTime">尚未更新</span>
+    </p>
+
+</div>
+<div class="status-container">
+    <h2>各電腦異常統計</h2>
+
+    <p>電腦 A：<span id="computerA">0</span> 項異常</p>
+
+    <p>電腦 B：<span id="computerB">0</span> 項異常</p>
+
+    <p>電腦 C：<span id="computerC">0</span> 項異常</p>
+</div>
+<div class="status-container">
+
+    <h2>最高使用率總覽</h2>
+
+    <p>目前最高使用率：
+        <span id="maxUsage">0</span>%
+    </p>
+
+    <p>發生位置：
+        <span id="maxLocation">尚無資料</span>
+    </p>
+
+</div>
+<div class="status-container">
+    <h2>異常警告紀錄</h2>
+
+    <button id="clearAlerts">清除紀錄</button>
+
+    <ul id="alertList">
+        <li>目前沒有異常紀錄</li>
+    </ul>
+</div>
+
+    <h2>磁碟使用率</h2>
+    <div class="chart-container">
+        <canvas id="diskChart"></canvas>
+    </div>
+
+    <h2>記憶體使用率</h2>
+    <div class="chart-container">
+        <canvas id="memoryChart"></canvas>
+    </div>
+
+    <h2>系統負載（CPU 使用率）</h2>
+    <div class="chart-container">
+        <canvas id="cpuChart"></canvas>
+    </div>
+
+    <h2>不同電腦監控數據比較</h2>
+    <div class="chart-container">
+        <canvas id="compareChart"></canvas>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

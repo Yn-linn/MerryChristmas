@@ -1,0 +1,137 @@
+
+/* 整個網頁 */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 30px;
+    color: #333;
+}
+
+/* 主標題 */
+h1 {
+    text-align: center;
+    color: #26364a;
+    margin-bottom: 35px;
+}
+
+/* 圖表標題 */
+h2 {
+    color: #34495e;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+/* 圖表區域 */
+.chart-container {
+    background-color: white;
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 12px;
+    max-width: 850px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* 系統狀態區域 */
+.status-container {
+    background-color: white;
+    padding: 15px 20px;
+    margin: 20px auto;
+    max-width: 850px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* 正常狀態 */
+#systemStatus {
+    color: green;
+    font-weight: bold;
+}
+
+/* 更新時間 */
+#updateTime {
+    color: #555;
+}
+
+/* 清除紀錄按鈕 */
+#clearAlerts {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* 滑鼠移到按鈕時 */
+#clearAlerts:hover {
+    background-color: #c0392b;
+}
+
+/* 手機與小螢幕適應 */
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 24px;
+        margin-bottom: 25px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    .chart-container {
+        padding: 12px;
+        margin: 15px auto;
+    }
+
+    .status-container {
+        padding: 12px 15px;
+    }
+
+    #clearAlerts {
+        width: 100%;
+        padding: 12px;
+    }
+}
+/* 異常判斷標準 */
+.threshold-note {
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+/* 卡片滑鼠懸停效果 */
+.status-container,
+.chart-container {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* 滑鼠移到卡片時 */
+.status-container:hover,
+.chart-container:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+/* 異常紀錄區高度限制 */
+#alertList {
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* 異常紀錄視覺效果 */
+#alertList li.alert-item {
+    background-color: #fff1f0;
+    border-left: 4px solid #e74c3c;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    line-height: 1.6;
+    list-style: none;
+}
