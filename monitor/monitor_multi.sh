@@ -11,7 +11,7 @@ LOG_FILE="$SCRIPT_DIR/monitor_multi.log"
 CSV_FILE="$SCRIPT_DIR/monitor_multi.csv"
 
 # CSV 標題列只建立一次
-[ -f "$CSV_FILE" ] || echo "timestamp,host,status,disk,mem" > "$CSV_FILE"
+[ -f "$CSV_FILE" ] || echo "timestamp,host,status,disk,mem,load100" > "$CSV_FILE"
 
 # 記錄本次監控時間
 timestamp=$(date '+%F %T')
@@ -22,10 +22,14 @@ SSH_OPT="-n -o BatchMode=yes -o ConnectTimeout=5"
 # 異常判斷門檻
 DISK_LIMIT=80
 MEM_LIMIT=80
+LOAD_LIMIT=100
 
 # 設定總表標題
-echo "===== 多機監控總表 ====="
-printf "%-25s %-15s %-8s %-8s\n" "HOST" "STATUS" "DISK" "MEM"
+echo
+echo "============================== 多機監控總表 ============================="
+echo
+printf "%-27s %-15s %-10s %-10s %-10s\n" "HOST" "STATUS" "DISK" "MEM" "LOADx100"
+echo "-------------------------------------------------------------------------"
 
 # 統計各種狀態的主機數量
 total=0
@@ -47,12 +51,12 @@ while read -r host port; do
 
     # 遠端取得磁碟使用率
     if disk=$(ssh $SSH_OPT -p "$port" "$host" "df / | tail -1 | awk '{print \$5}' | tr -d '%'" 2>/dev/null); then
-        echo "$host 連線成功，磁碟使用率：$disk%"
         # 遠端取得記憶體使用率
         mem=$(ssh $SSH_OPT -p "$port" "$host" "free | awk 'NR==2{printf \"%.0f\", \$3*100/\$2}'" 2>/dev/null)
-        echo "記憶體使用率：$mem%"
+        # 遠端取得 CPU 系統負載
+        load100=$(ssh $SSH_OPT -p "$port" "$host" "awk '{printf \"%.0f\", \$1*100}' /proc/loadavg" 2>/dev/null)
         # 判斷主機是否異常
-        if [ "$disk" -gt "$DISK_LIMIT" ] || [ "$mem" -gt "$MEM_LIMIT" ]; then
+        if [ "$disk" -gt "$DISK_LIMIT" ] || [ "$mem" -gt "$MEM_LIMIT" ] || [ "$load100" -gt "$LOAD_LIMIT" ]; then
               status="WARNING"
               warning_count=$((warning_count + 1))
         else
@@ -61,11 +65,10 @@ while read -r host port; do
         fi
 
         # 寫入多機監控紀錄
-        echo "$timestamp host=$host status=$status disk=$disk% mem=$mem%" >> "$LOG_FILE"
-        echo "$timestamp,$host,$status,$disk,$mem" >> "$CSV_FILE"
-
+        echo "$timestamp host=$host status=$status disk=$disk% mem=$mem% load100=$load100" >> "$LOG_FILE"
+        echo "$timestamp,$host,$status,$disk,$mem,$load100" >> "$CSV_FILE"
         # 輸出主機監控結果
-        printf "%-25s %-15s %-8s %-8s\n" "$host" "$status" "${disk}%" "${mem}%"
+        printf "%-27s %-15s %-10s %-10s %-10s\n" "$host" "$status" "${disk}%" "${mem}%" "$load100"
     else
 
     status="UNREACHABLE"
@@ -76,15 +79,17 @@ while read -r host port; do
     echo "$timestamp,$host,$status,," >> "$CSV_FILE"
     
     # 無法連線時，磁碟與記憶體顯示 -
-    printf "%-25s %-15s %-8s %-8s\n" "$host" "$status" "-" "-"
+    printf "%-27s %-15s %-10s %-10s %-10s\n" "$host" "$status" "-" "-" "-"
 
     fi
 
 done < "$HOSTS_FILE"
 
-echo
-echo "===== 監控統計 ====="
-echo "總主機數：$total"
-echo "正常：$ok_count"
-echo "警告：$warning_count"
-echo "無法連線：$unreachable_count"
+echo "-------------------------------------------------------------------------"
+echo "監控統計"
+echo "-------------------------------------------------------------------------"
+printf "總主機數： %s\n" "$total"
+printf "正常：     %s\n" "$ok_count"
+printf "警告：     %s\n" "$warning_count"
+printf "無法連線： %s\n" "$unreachable_count"
+echo "========================================================================="
