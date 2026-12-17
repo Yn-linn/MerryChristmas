@@ -7,6 +7,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 DISK_LIMIT=80
 MEM_LIMIT=80
 LOAD_LIMIT=100
+
 # 取得磁碟使用率
 disk=$(df / | tail -1 | awk '{print $5}' | tr -d '%')
 
