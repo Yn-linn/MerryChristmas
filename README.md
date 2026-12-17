@@ -17,7 +17,7 @@
 目前統一使用以下欄位（實際欄位依老師要求最終確認）：
 
 ```csv
-timestamp,host,status,disk,mem,load100,process
+timestamp,host,status,disk,mem,load100
 ```
 
 ## 協作流程
