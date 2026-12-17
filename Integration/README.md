@@ -1,16 +1,53 @@
-MerryChristmas/
-└── Integration/
-    ├── dashboard/
-    │   ├── dashboard.html
-    │   └── dashboard.js
-    │
-    ├── server/
-    │   ├── app.py
-    │   ├── data_validator.js
-    │   └── style.css
-    │
-    ├── web/
-    │   ├── index.html
-    │   └── script.js
-    │
-    └── README.md
+# Integration 系統整合
+
+## 一、系統說明
+
+整合網頁介面、視覺化儀表板及後端資料處理功能，建立完整的多機電腦監控平台。透過 Flask 建立後端 API，讀取主控端所蒐集的 CSV 監控資料，並將實際監控數據呈現於前端網頁及儀表板。
+
+## 二、主要功能
+
+- 呈現五台設備的最新監控狀態。
+- 顯示 CPU、記憶體及磁碟使用情況。
+- 提供設備離線及使用率異常警示。
+- 每五分鐘自動更新監控資料。
+- 統一首頁與儀表板的資料來源及更新週期。
+- 顯示最後更新時間及下次更新倒數。
+
+## 三、專案檔案結構
+
+```
+Integration/
+├── README.md
+│
+├── web/                   # 網頁介面
+│   ├── index.html         # 系統總覽與設備監控介面
+│   └── script.js          # 資料讀取、狀態顯示及自動更新
+│
+├── dashboard/             # 視覺化儀表板
+│   ├── dashboard.html     # 儀表板頁面架構
+│   └── dashboard.js       # 圖表繪製、設備比較及異常統計
+│
+└── server/                # 後端資料整合與共用檔案
+    ├── app.py             # Flask API 與 CSV 資料讀取
+    ├── data_validator.js  # 監控資料驗證與檢查
+    └── style.css          # 前端共用樣式與版面設計
+```
+
+## 四、資料傳輸流程
+
+多機設備監控 → 主控端蒐集資料 → CSV 資料儲存 → Flask API → 網頁介面與視覺化儀表板
+
+## 五、使用技術
+
+- HTML：網頁與儀表板架構。
+- CSS：介面樣式與版面設計。
+- JavaScript：資料處理、動態顯示及自動更新。
+- Chart.js：監控數據視覺化。
+- Python Flask：後端伺服器與 API。
+- CSV：監控資料儲存與交換。
+
+## 六、操作說明
+
+實際部署與系統啟動方式請參考 `docs/` 資料夾中的操作說明。
+
+本資料夾依功能分類存放整合後的程式檔案，實際部署時須依照操作說明配置檔案路徑。
