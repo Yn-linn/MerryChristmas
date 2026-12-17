@@ -8,7 +8,7 @@
 4. 然後在 Terminal 打:
    
    `sudo tailscale login`
-5. 接下來連接
+5. 接下來連接(整合的部分)
 
    `ssh node067@100.99.80.35`
    
