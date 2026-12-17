@@ -14,7 +14,7 @@
    
    (yes)
    
-   `(password: ) 組長`
+   `(password: ) 問組長`
    
    開啟多機監測工具:
 
