@@ -8,8 +8,7 @@
 * `server/`：資料整合、後端
 * `web/`：網頁介面
 * `dashboard/`：視覺化儀表板
-* `data/`：監測資料、CSV
-* `logs/`：Log 紀錄
+* `data/`：CSV、Log紀錄(監測紀錄)
 * `docs/`：測試紀錄(截圖)
 
 ## 資料交換格式（CSV）
@@ -43,7 +42,7 @@ timestamp,host,status,disk,mem,load100
    
    (yes)
    
-   `(password: ) 58271639`
+   `(password: ) 組長`
    
    開啟多機監測工具:
 
