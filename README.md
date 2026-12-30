@@ -23,3 +23,6 @@ timestamp,host,status,disk,mem,load100
 1. 開始修改前先執行重新整理更新至最新版本。
 2. 盡量在自己負責的資料夾內開發，避免直接改動他人正在編輯的檔案。
 3. 完成階段性修改後，使用 `add file`、`commit changes` 上傳更新。
+
+## 操作步驟
+請見 Integration 資料夾裡 README.md
