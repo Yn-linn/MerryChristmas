@@ -55,6 +55,7 @@ Integration/
 - 確認 Tailscale 網路正常連線。
 - 確認多機監控程式正常運作，並每五分鐘產生監控資料。
 - 各被監控端須開啟虛擬機並保持網路連線，才能正常回傳監控資訊。
+- 下載⬇️sudo apt update && sudo apt install -y python3-flask
 
 ### 二、系統檔案配置
 
